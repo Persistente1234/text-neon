@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Amor</title>
+    <style>
+        @font-face {
+            font-family: 'NeonHandwritten';
+            src: url('https://fonts.cdnfonts.com/s/72895/AvertaDemo-Regular.woff') format('woff');
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #000;
+            font-family: 'NeonHandwritten', cursive;
+            color: #fff;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000 url(https://www.transparenttextures.com/patterns/stardust.png);
+            background-repeat: repeat;
+            animation: moveStars 100s linear infinite;
+        }
+
+        .twinkle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 5px white, 0 0 10px white;
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes moveStars {
+            from { transform: translateY(0); }
+            to { transform: translateY(-1000px); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        #content-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            perspective: 500px;
+        }
+
+        .element {
+            position: absolute;
+            white-space: nowrap;
+            font-size: 2.5em;
+            font-weight: bold;
+            opacity: 0;
+            animation: fadeIn 2s forwards, float 20s infinite ease-in-out;
+            transform: translateZ(0);
+            will-change: transform, opacity;
+            cursor: pointer; /* Para indicar que se puede hacer clic */
+        }
+
+        /* Estilo para el color Rosa Neón */
+        .element.pink-neon {
+            text-shadow: 0 0 10px #ff007b, 0 0 20px #ff007b, 0 0 30px #ff007b;
+            color: #ff99cc;
+        }
+
+        /* Estilo para el color Azul Neón */
+        .element.blue-neon {
+            text-shadow: 0 0 10px #00bfff, 0 0 20px #00bfff, 0 0 30px #00bfff;
+            color: #00ffff;
+        }
+        
+        /* Estilo para los corazones */
+        .heart {
+            font-size: 3em;
+            text-shadow: 0 0 10px #ff007b, 0 0 20px #ff007b, 0 0 30px #ff007b;
+            color: #ff99cc;
+        }
+
+        .photo {
+            border: 2px solid #ff99cc;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ff007b, 0 0 20px #ff007b;
+            overflow: hidden;
+            transform: translateZ(0);
+        }
+
+        .photo img {
+            display: block;
+            width: 150px;
+            height: auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.5) translateZ(100px); }
+            to { opacity: 1; transform: scale(1) translateZ(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        
+        /* Animación para el efecto de desvanecer */
+        .fade-out {
+            animation: fadeOut 0.5s forwards;
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0); }
+        }
+
+        /* Estilo para el botón de inicio */
+        #start-button-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 10;
+        }
+
+        #start-button {
+            padding: 15px 30px;
+            font-size: 1.5em;
+            background-color: #ff007b;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 0 10px #ff007b, 0 0 20px #ff007b;
+            transition: all 0.3s ease;
+        }
+
+        #start-button:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="background-music" loop>
+        <source src="Nhac.mp3" type="audio/mpeg">
+        Tu navegador no soporta el audio.
+    </audio>
+
+    <div id="start-button-container">
+        <button id="start-button">Toca para comenzar</button>
+    </div>
+
+    <div class="stars"></div>
+    <div id="content-container"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const startButton = document.getElementById('start-button');
+            const startContainer = document.getElementById('start-button-container');
+            const music = document.getElementById('background-music');
+            let colorIndex = 0;
+
+            startButton.addEventListener('click', () => {
+                music.play();
+                startContainer.style.display = 'none';
+                startEffect();
+            });
+
+            const container = document.getElementById('content-container');
+            const words = ["Vic_Persi", "Mi Amor", "Programador", "Me Encantas", "Diseñador", "Te Quiero", "My Love", "Mi Lugar Feliz", "07-08-2025", "#SomosUno"];
+            const photoPaths = ["1.png", "2.png", "3.png", "4.png", "5.png",];
+
+            function createElement(type, content) {
+                const element = document.createElement('div');
+                element.classList.add('element');
+                if (type === 'word') {
+                    element.innerText = content;
+                    if (colorIndex % 2 === 0) {
+                        element.classList.add('pink-neon');
+                    } else {
+                        element.classList.add('blue-neon');
+                    }
+                    colorIndex++;
+                } else if (type === 'photo') {
+                    element.classList.add('photo');
+                    const img = document.createElement('img');
+                    img.src = content;
+                    element.appendChild(img);
+                } else if (type === 'heart') {
+                    element.innerHTML = '&hearts;';
+                    element.classList.add('heart');
+                }
+
+                element.style.left = `${Math.random() * 100}%`;
+                element.style.top = `${Math.random() * 100}%`;
+                element.style.animationDelay = `${Math.random() * 5}s`;
+
+                // Añade el evento de clic para que el elemento desaparezca y reaparezca
+                element.addEventListener('click', () => {
+                    element.classList.add('fade-out');
+                    setTimeout(() => {
+                        resetElement(element);
+                    }, 500); // El tiempo coincide con la animación de fade-out
+                });
+
+                container.appendChild(element);
+            }
+
+            function resetElement(element) {
+                // Reinicia las propiedades del elemento para que vuelva a aparecer
+                element.classList.remove('fade-out');
+                element.style.left = `${Math.random() * 100}%`;
+                element.style.top = `${Math.random() * 100}%`;
+                element.style.animationDelay = `${Math.random() * 5}s`;
+            }
+
+            function startEffect() {
+                words.forEach(word => createElement('word', word));
+                photoPaths.forEach(path => createElement('photo', path));
+                
+                // Crea más palabras y corazones de forma aleatoria
+                for (let i = 0; i < 20; i++) {
+                     createElement('word', words[Math.floor(Math.random() * words.length)]);
+                }
+                for (let i = 0; i < 10; i++) {
+                     createElement('heart', '');
+                }
+
+                const elements = document.querySelectorAll('.element');
+                elements.forEach(element => {
+                    let x = parseFloat(element.style.left);
+                    let y = parseFloat(element.style.top);
+                    let speedX = (Math.random() - 0.5) * 0.5;
+                    let speedY = (Math.random() - 0.5) * 0.5;
+
+                    function update() {
+                        x += speedX;
+                        y += speedY;
+
+                        if (x > 100 || x < 0) speedX *= -1;
+                        if (y > 100 || y < 0) speedY *= -1;
+
+                        element.style.left = `${x}%`;
+                        element.style.top = `${y}%`;
+
+                        requestAnimationFrame(update);
+                    }
+
+                    setTimeout(() => { update(); }, parseFloat(element.style.animationDelay) * 1000 + 2000);
+                });
+
+                for (let i = 0; i < 50; i++) {
+                    const twinkleStar = document.createElement('div');
+                    twinkleStar.classList.add('twinkle');
+                    twinkleStar.style.left = `${Math.random() * 100}%`;
+                    twinkleStar.style.top = `${Math.random() * 100}%`;
+                    twinkleStar.style.animationDelay = `${Math.random() * 5}s`;
+                    document.querySelector('.stars').appendChild(twinkleStar);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
